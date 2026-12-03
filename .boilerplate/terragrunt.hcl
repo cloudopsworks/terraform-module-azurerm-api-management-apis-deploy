@@ -11,7 +11,9 @@ terraform {
 }
 
 inputs = {
-  release_name = local.local_vars.release_name
-  settings     = local.local_vars.settings
-  artifact     = try(local.local_vars.artifact, {})
+  release_name        = local.local_vars.release_name
+  azure_configuration = try(local.local_vars.azure_configuration, null)
+  apim_definition     = try(local.local_vars.apim_definition, null)
+  settings            = try(local.local_vars.settings, null)
+  artifact            = try(local.local_vars.artifact, {})
 }
