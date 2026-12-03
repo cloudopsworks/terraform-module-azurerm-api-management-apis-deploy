@@ -1,8 +1,35 @@
 ## Stable Terraform release identifier.
 #
-# release_name: "example-release" # (Required)
+# release_name: "example-release" # (Required) Stable release and default APIM API name.
 #
-# settings: # (Required)
+## Use azure_configuration and apim_definition together for the API catalog.
+# Do not set settings in the same unit.
+#
+# azure_configuration: # (Required with apim_definition) Existing service and defaults for its application APIs.
+  # resource_group: "deploy-rg" # (Required) APIM resource group.
+  # api_management_name: "example-apim" # (Required) Existing APIM service.
+  # service_url: "https://shared.example.com" # (Optional) Default HTTPS backend. Default: null.
+  # subscription_required: true # (Optional) Default subscription requirement. Default: true if not set in either input.
+  # required_product_ids: [] # (Optional) Product IDs to check read-only. Default: [] if not set in either input.
+  # policy_xml: null # (Optional) Default XML applied to each API individually, not to the service. Default: null.
+#
+# apim_definition: # (Required with azure_configuration) One application API entry.
+  # name: "orders" # (Required) Lowercase API catalog name.
+  # version: "v1" # (Required) Lowercase API catalog version, not an APIM revision.
+  # file_name: "orders" # (Required) Spec stem; artifact.openapi_path is the actual file used by this module.
+  # api_name: "orders-existing" # (Optional) Stable APIM API name. Default: release_name.
+  # path: "orders/v1" # (Optional) API route. Default: name/version.
+  # display_name: "Orders API v1" # (Optional) APIM display name. Default: resolved API name.
+  # revision: "1" # (Optional) Primary revision only. Default: "1".
+  # content_format: "openapi+json" # (Optional) openapi, openapi+json, or swagger-json. Default: openapi+json.
+  # service_url: "https://orders.example.com" # (Optional) HTTPS backend override. Default: inherit.
+  # subscription_required: false # (Optional) Subscription requirement override. Default: inherit.
+  # required_product_ids: [] # (Optional) Replace inherited read-only product IDs, or use [] to check none. Default: inherit.
+  # policy_xml: null # (Optional) Replace inherited XML for this API only. Default: inherit.
+#
+## Legacy callers can keep settings instead of azure_configuration and apim_definition.
+#
+# settings: # (Required in legacy mode)
   # resource_group: "deploy-rg"
   # api_management_name: "example-apim"
   # path: "example"

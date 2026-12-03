@@ -53,9 +53,17 @@ This repository root is the Terraform/OpenTofu module. The existing Blueprint de
 Instead pin to the release tag (e.g. `?ref=vX.Y.Z`) of one of our [latest releases](https://github.com/cloudopsworks/terraform-module-azurerm-api-management-apis-deploy/releases).
 
 
-Opt in with `apis.enabled: true` and configure the API publishing overlay under `.cloudopsworks/vars/apigw/apis-<environment>.yaml`. This is not a primary application deployment target.
+Blueprint users opt in with `apis.enabled: true` and configure `.cloudopsworks/vars/apigw/apis-<environment>.yaml`. The overlay's `azure` mapping selects the existing service and supplies optional API defaults; each `azure_apim` entry can override them. This is not a primary application deployment target.
 
-See [deployment details](docs/deployment.md) for prerequisites and ownership, and [example module inputs](.boilerplate/inputs.yaml) for a standalone Terragrunt unit.
+Blueprint passes `azure_configuration` and one `apim_definition` per module instance, together with the checked artifact path. Existing callers use `settings` instead; do not combine the two input modes.
+
+For a standalone Terragrunt unit, create and enter its directory, then run:
+
+```sh
+terragrunt scaffold 'github.com/cloudopsworks/terraform-module-azurerm-api-management-apis-deploy?ref=<approved-release>'
+```
+
+In the generated [`inputs.yaml`](.boilerplate/inputs.yaml), uncomment `release_name`, `artifact`, and either `azure_configuration` with `apim_definition` or the legacy `settings` block. The generated [`terragrunt.hcl`](.boilerplate/terragrunt.hcl) reads only the selected mode. See [deployment details](docs/deployment.md) for prerequisites, precedence, and ownership.
 
 ## Quick Start
 
