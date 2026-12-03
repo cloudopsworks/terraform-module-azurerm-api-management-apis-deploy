@@ -1,1 +1,19 @@
-## Module configuration
+## Stable Terraform release identifier.
+#
+# release_name: "example-release" # (Required)
+#
+# settings: # (Required)
+  # resource_group: "deploy-rg"
+  # api_management_name: "example-apim"
+  # path: "example"
+  # display_name: "Example API" # (Optional)
+  # revision: "1" # (Optional); only the primary revision is supported.
+  # subscription_required: true # (Optional)
+  # service_url: "https://example.com" # (Optional)
+  # policy_xml: null # (Optional)
+  # required_product_ids: [] # (Optional) Read-only checks for existing product IDs; no memberships are assigned.
+  # content_format: "openapi+json" # (Optional)
+#
+# artifact:
+  # openapi_path: "/build/openapi.json"
+  # destroy: false # (Optional) Set only for artifact-free planning in destroy mode.
